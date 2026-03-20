@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
-import App from "./App";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { routes } from "./routes";
 
 import { Provider } from "react-redux";
 import { persistor, store } from "./redux/store";
@@ -18,7 +19,14 @@ root.render(
   <QueryClientProvider client={queryClient}>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <App />
+        <BrowserRouter>
+          <Routes>
+            {routes.map(route => {
+              const Page = route.page;
+              return <Route key={route.path} path={route.path} element={<Page />} />;
+            })}
+          </Routes>
+        </BrowserRouter>
       </PersistGate>
     </Provider>
   </QueryClientProvider>
